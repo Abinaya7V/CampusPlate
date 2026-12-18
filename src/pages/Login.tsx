@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { GraduationCap, Building2, Bike } from 'lucide-react';
 import { useAuth } from '../shared/auth/AuthContext';
 import { DEMO_USERS, HOSTEL } from '../shared/mockData';
 import type { UserRole } from '../shared/types';
-import { Badge, Button, Card, Input, useToast } from '../shared/ui';
+import { Badge, BrandLogo, Button, Card, Input, useToast } from '../shared/ui';
 
 const ROLE_ROUTES: Record<UserRole, string> = {
   student: '/student',
@@ -64,14 +64,12 @@ export const Login: React.FC = () => {
     <div className="min-h-screen bg-canvas flex flex-col items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-4xl flex flex-col gap-8">
         <div className="flex flex-col items-center text-center gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="h-10 w-10 rounded-control bg-brand-orange flex items-center justify-center font-display font-extrabold text-ink text-sm">
-              CP
-            </div>
-            <span className="font-display font-extrabold text-xl text-ink tracking-tight">
-              Campus Plate
-            </span>
-          </div>
+          <Link
+            to="/"
+            className="rounded-control focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+          >
+            <BrandLogo size="md" />
+          </Link>
           <h1 className="text-xl sm:text-2xl font-extrabold font-display text-ink max-w-xl">
             Skip the mess, eat out.
           </h1>
@@ -130,6 +128,10 @@ export const Login: React.FC = () => {
             </form>
           </Card>
         </div>
+
+        <p className="text-xs text-slate text-center">
+          Concept prototype for the Swiggy 2.0 hackathon. Not an official Swiggy product.
+        </p>
       </div>
     </div>
   );

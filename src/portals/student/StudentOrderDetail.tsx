@@ -145,28 +145,37 @@ export const StudentOrderDetail: React.FC = () => {
                 <span>
                   {item.name} x{item.quantity}
                 </span>
-                <span className="font-semibold">{item.price * item.quantity}</span>
+                <span className="font-semibold">₹{item.price * item.quantity}</span>
               </div>
             ))}
             <div className="border-t border-border pt-2 flex justify-between text-slate">
               <span>Item total</span>
-              <span>{order.itemTotal}</span>
+              <span>₹{order.itemTotal}</span>
             </div>
             <div className="flex justify-between text-success font-semibold">
               <span>Student discount</span>
-              <span>-{order.studentDiscount}</span>
+              <span>-₹{order.studentDiscount}</span>
             </div>
             <div className="flex justify-between text-slate">
               <span>Delivery fee</span>
-              <span>{order.deliveryFee === 0 ? 'Free' : order.deliveryFee}</span>
+              <span>{order.deliveryFee === 0 ? 'Free' : `₹${order.deliveryFee}`}</span>
             </div>
             <div className="border-t border-border pt-2 flex justify-between text-base font-extrabold text-ink">
               <span>Total paid</span>
-              <span>{order.toPay}</span>
+              <span>₹{order.toPay}</span>
             </div>
           </div>
         </Card>
       </div>
+
+      {/* Allergy note card */}
+      {order.allergyNote && (
+        <Card padding="sm" className="bg-warning/10 border-warning/20">
+          <span className="text-sm font-semibold text-ink">
+            Allergy note sent to the restaurant: {order.allergyNote}
+          </span>
+        </Card>
+      )}
 
       {/* Credits card (shown when order had a confirmed skip) */}
       {state.skipStatus === 'ordered' && (

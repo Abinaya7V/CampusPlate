@@ -1,4 +1,5 @@
 export { Button, type ButtonProps } from './Button';
+export { BrandLogo, USE_FULL_TILE, type BrandLogoProps } from './BrandLogo';
 export { Card, type CardProps } from './Card';
 export { Badge, type BadgeProps } from './Badge';
 export { Input, type InputProps } from './Input';

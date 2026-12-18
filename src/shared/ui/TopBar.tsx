@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { LogOut, ChevronDown, RotateCcw } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { LogOut, ChevronDown, RotateCcw, User, ShieldAlert } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 import { WalletChip } from './WalletChip';
 
 export interface TopBarProps {
@@ -8,6 +10,8 @@ export interface TopBarProps {
   studentName: string;
   onLogout: () => void;
   onWalletClick?: () => void;
+  onProfileClick?: () => void;
+  onShowOnboarding?: () => void;
   onResetDemo?: () => void;
 }
 
@@ -17,6 +21,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   studentName,
   onLogout,
   onWalletClick,
+  onProfileClick,
+  onShowOnboarding,
   onResetDemo,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -24,14 +30,12 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   return (
     <header className="sticky top-0 z-30 h-16 bg-surface border-b border-border px-4 md:px-6 flex items-center justify-between gap-4">
-      <div className="flex items-center gap-2.5">
-        <div className="h-9 w-9 rounded-control bg-brand-orange flex items-center justify-center font-display font-extrabold text-ink text-sm">
-          CP
-        </div>
-        <span className="font-display font-extrabold text-lg text-ink tracking-tight">
-          Campus Plate
-        </span>
-      </div>
+      <Link
+        to="/student"
+        className="rounded-control focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+      >
+        <BrandLogo size="sm" />
+      </Link>
 
       <div className="flex items-center gap-2 sm:gap-3">
         <span className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-pill bg-canvas border border-border text-xs font-semibold text-slate">
@@ -60,34 +64,71 @@ export const TopBar: React.FC<TopBarProps> = ({
           {menuOpen && (
             <div
               role="menu"
-              className="absolute right-0 mt-2 w-44 bg-surface border border-border rounded-card shadow-card py-1 z-40"
+              className="absolute right-0 mt-2 w-56 bg-surface border border-border rounded-card shadow-card py-1 z-40"
             >
-              {onResetDemo && (
+              {onProfileClick && (
                 <button
                   type="button"
                   role="menuitem"
                   onClick={() => {
                     setMenuOpen(false);
-                    onResetDemo();
+                    onProfileClick();
                   }}
                   className="w-full flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-semibold text-ink hover:bg-brand-tint text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
                 >
-                  <RotateCcw className="h-4 w-4 text-slate" aria-hidden="true" />
-                  Reset demo
+                  <User className="h-4 w-4 text-slate" aria-hidden="true" />
+                  Profile
                 </button>
               )}
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => {
-                  setMenuOpen(false);
-                  onLogout();
-                }}
-                className="w-full flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-semibold text-danger hover:bg-brand-tint text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
-              >
-                <LogOut className="h-4 w-4" aria-hidden="true" />
-                Log out
-              </button>
+              {(onResetDemo || onShowOnboarding) && (
+                <div className="border-t border-border my-1 pt-1">
+                  <span className="block px-4 py-1 text-xs font-semibold uppercase tracking-wide text-slate">
+                    Demo controls
+                  </span>
+                  {onShowOnboarding && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        onShowOnboarding();
+                      }}
+                      className="w-full flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-semibold text-ink hover:bg-brand-tint text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                    >
+                      <ShieldAlert className="h-4 w-4 text-slate" aria-hidden="true" />
+                      Show allergy onboarding
+                    </button>
+                  )}
+                  {onResetDemo && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        onResetDemo();
+                      }}
+                      className="w-full flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-semibold text-ink hover:bg-brand-tint text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                    >
+                      <RotateCcw className="h-4 w-4 text-slate" aria-hidden="true" />
+                      Reset demo
+                    </button>
+                  )}
+                </div>
+              )}
+              <div className="border-t border-border mt-1 pt-1">
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onLogout();
+                  }}
+                  className="w-full flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-semibold text-danger hover:bg-brand-tint text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                >
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
+                  Log out
+                </button>
+              </div>
             </div>
           )}
         </div>

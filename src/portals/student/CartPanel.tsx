@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
+import { AlertTriangle, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
 import { useAuth } from '../../shared/auth/AuthContext';
-import { EXPRESS_DELIVERY_FEE, TONIGHT_BATCH } from '../../shared/mockData';
-import type { Order } from '../../shared/types';
+import { EXPRESS_DELIVERY_FEE, MENU_ITEMS, TONIGHT_BATCH } from '../../shared/mockData';
+import { ALLERGEN_LABELS, type Order } from '../../shared/types';
 import { Badge, Button, Card, EmptyState, Modal, useToast } from '../../shared/ui';
 import { useStudent } from './StudentContext';
 
@@ -39,6 +39,11 @@ export const CartPanel: React.FC<CartPanelProps> = ({ onOrderPlaced }) => {
   const deliveryFee = deliveryMode === 'express' ? EXPRESS_DELIVERY_FEE : 0;
   const toPay = itemTotal - studentDiscount + deliveryFee;
 
+  const allergySummary =
+    state.allergies.length > 0
+      ? state.allergies.map((a) => ALLERGEN_LABELS[a].toLowerCase()).join(', ')
+      : '';
+
   const handlePay = () => {
     setPaying(true);
     window.setTimeout(() => {
@@ -60,6 +65,9 @@ export const CartPanel: React.FC<CartPanelProps> = ({ onOrderPlaced }) => {
         toPay,
         status: 'placed',
         batchId: deliveryMode === 'group' ? TONIGHT_BATCH.id : undefined,
+        allergyNote: allergySummary
+          ? `${user?.name ?? 'Priya'}: allergic to ${allergySummary}`
+          : undefined,
       };
 
       const earnedCredits = state.skipStatus === 'confirmed';
@@ -89,15 +97,26 @@ export const CartPanel: React.FC<CartPanelProps> = ({ onOrderPlaced }) => {
 
       {/* Cart items */}
       <div className="flex flex-col gap-3">
-        {state.cart.map((item) => (
-          <div
-            key={item.menuItemId}
-            className="flex items-center justify-between gap-3 text-sm"
-          >
-            <div className="flex flex-col min-w-0">
-              <span className="font-semibold text-ink truncate">{item.name}</span>
-              <span className="text-xs text-slate">{item.price * item.quantity}</span>
-            </div>
+        {state.cart.map((item) => {
+          const menuItem = MENU_ITEMS.find((m) => m.id === item.menuItemId);
+          const flagged = menuItem?.allergens.some((a) => state.allergies.includes(a));
+          return (
+            <div
+              key={item.menuItemId}
+              className="flex items-center justify-between gap-3 text-sm"
+            >
+              <div className="flex flex-col min-w-0 gap-0.5">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-semibold text-ink truncate">{item.name}</span>
+                  {flagged && (
+                    <Badge variant="warning">
+                      <AlertTriangle className="h-3 w-3" aria-hidden="true" />
+                      Allergen
+                    </Badge>
+                  )}
+                </div>
+                <span className="text-xs text-slate">₹{item.price * item.quantity}</span>
+              </div>
 
             <div className="flex items-center gap-2 shrink-0">
               <div className="inline-flex items-center border border-border rounded-control bg-canvas">
@@ -143,7 +162,8 @@ export const CartPanel: React.FC<CartPanelProps> = ({ onOrderPlaced }) => {
               </button>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Delivery option cards */}
@@ -201,7 +221,7 @@ export const CartPanel: React.FC<CartPanelProps> = ({ onOrderPlaced }) => {
               </span>
               <span className="block text-xs text-slate">Individual rider</span>
             </div>
-            <span className="text-sm font-bold text-ink">+{EXPRESS_DELIVERY_FEE}</span>
+            <span className="text-sm font-bold text-ink">+₹{EXPRESS_DELIVERY_FEE}</span>
           </div>
         </label>
       </div>
@@ -210,21 +230,27 @@ export const CartPanel: React.FC<CartPanelProps> = ({ onOrderPlaced }) => {
       <div className="border-t border-border pt-3 flex flex-col gap-2 text-sm">
         <div className="flex justify-between text-slate">
           <span>Item total</span>
-          <span>{itemTotal}</span>
+          <span>₹{itemTotal}</span>
         </div>
         <div className="flex justify-between text-success font-semibold">
           <span>Student discount (15%)</span>
-          <span>-{studentDiscount}</span>
+          <span>-₹{studentDiscount}</span>
         </div>
         <div className="flex justify-between text-slate">
           <span>Delivery fee</span>
-          <span>{deliveryFee === 0 ? 'Free' : deliveryFee}</span>
+          <span>{deliveryFee === 0 ? 'Free' : `₹${deliveryFee}`}</span>
         </div>
         <div className="flex justify-between text-base font-extrabold text-ink border-t border-border pt-2">
           <span>To pay</span>
-          <span>{toPay}</span>
+          <span>₹{toPay}</span>
         </div>
       </div>
+
+      {allergySummary && (
+        <div className="p-3 rounded-control bg-warning/10 border border-warning/20 text-xs font-semibold text-ink">
+          Allergy note for the restaurant: {allergySummary}
+        </div>
+      )}
 
       {/* Credits banner */}
       <div className="p-3 rounded-control bg-brand-tint border border-brand-orange/20 text-xs font-semibold text-ink">
@@ -270,7 +296,7 @@ export const CartPanel: React.FC<CartPanelProps> = ({ onOrderPlaced }) => {
           </div>
 
           <Button variant="primary" loading={paying} onClick={handlePay} className="w-full">
-            Pay {toPay}
+            Pay ₹{toPay}
           </Button>
         </div>
       </Modal>

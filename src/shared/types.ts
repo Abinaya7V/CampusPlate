@@ -1,5 +1,24 @@
 export type UserRole = 'student' | 'hostel_admin' | 'swiggy_partner';
 
+export type Allergen =
+  | 'peanut'
+  | 'nuts'
+  | 'dairy'
+  | 'gluten'
+  | 'egg'
+  | 'soy'
+  | 'seafood';
+
+export const ALLERGEN_LABELS: Record<Allergen, string> = {
+  peanut: 'Peanuts',
+  nuts: 'Tree nuts',
+  dairy: 'Dairy',
+  gluten: 'Gluten',
+  egg: 'Egg',
+  soy: 'Soy',
+  seafood: 'Seafood',
+};
+
 export interface User {
   id: string;
   name: string;
@@ -8,6 +27,8 @@ export interface User {
   hostelId?: string;
   roomNumber?: string;
   walletCredits?: number;
+  allergies?: Allergen[];
+  onboardingDone?: boolean;
 }
 
 export interface Hostel {
@@ -60,6 +81,8 @@ export interface MenuItem {
   name: string;
   price: number;
   isVeg: boolean;
+  description: string;
+  allergens: Allergen[];
 }
 
 export interface Order {
@@ -80,6 +103,7 @@ export interface Order {
   toPay: number;
   status: 'placed' | 'preparing' | 'out_for_delivery' | 'delivered';
   batchId?: string;
+  allergyNote?: string;
 }
 
 export interface DeliveryBatch {

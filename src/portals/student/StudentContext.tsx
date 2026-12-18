@@ -6,7 +6,7 @@ import {
   SAMPLE_ORDER,
   WALLET_LEDGER,
 } from '../../shared/mockData';
-import type { Order, ServiceBooking, WalletTxn } from '../../shared/types';
+import type { Allergen, Order, ServiceBooking, WalletTxn } from '../../shared/types';
 
 export type DinnerSkipStatus = 'none' | 'confirmed' | 'ordered';
 
@@ -23,6 +23,8 @@ export interface StudentState {
   skipStatus: DinnerSkipStatus;
   skipsThisMonth: number;
   walletCredits: number;
+  allergies: Allergen[];
+  onboardingDone: boolean;
   cart: CartItem[];
   orders: Order[];
   walletLedger: WalletTxn[];
@@ -42,6 +44,9 @@ export type StudentAction =
   | { type: 'ADVANCE_ORDER_STATUS'; orderId: string }
   | { type: 'BOOK_SERVICE'; booking: ServiceBooking; txn: WalletTxn }
   | { type: 'CANCEL_BOOKING'; bookingId: string }
+  | { type: 'SET_ALLERGIES'; allergies: Allergen[] }
+  | { type: 'COMPLETE_ONBOARDING'; allergies: Allergen[] }
+  | { type: 'START_ONBOARDING' }
   | { type: 'RESET_DEMO' };
 
 const OLD_STORAGE_KEY = 'messmate_student_state_v1';
@@ -71,6 +76,8 @@ export function createInitialStudentState(): StudentState {
     skipStatus: 'none',
     skipsThisMonth: 3,
     walletCredits: DEMO_USERS.student.walletCredits ?? 120,
+    allergies: DEMO_USERS.student.allergies ?? ['dairy', 'peanut'],
+    onboardingDone: DEMO_USERS.student.onboardingDone ?? true,
     cart: [],
     orders: [SAMPLE_ORDER],
     walletLedger: WALLET_LEDGER,
@@ -79,6 +86,7 @@ export function createInitialStudentState(): StudentState {
 }
 
 function loadStudentState(): StudentState {
+  const defaults = createInitialStudentState();
   try {
     let raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
@@ -89,10 +97,19 @@ function loadStudentState(): StudentState {
         raw = oldRaw;
       }
     }
-    if (!raw) return createInitialStudentState();
-    return JSON.parse(raw) as StudentState;
+    if (!raw) return defaults;
+    const parsed = JSON.parse(raw) as Partial<StudentState>;
+    return {
+      ...defaults,
+      ...parsed,
+      allergies: Array.isArray(parsed.allergies) ? parsed.allergies : defaults.allergies,
+      onboardingDone:
+        typeof parsed.onboardingDone === 'boolean'
+          ? parsed.onboardingDone
+          : defaults.onboardingDone,
+    };
   } catch {
-    return createInitialStudentState();
+    return defaults;
   }
 }
 
@@ -217,6 +234,12 @@ function studentReducer(state: StudentState, action: StudentAction): StudentStat
         walletLedger: [refundTxn, ...state.walletLedger],
       };
     }
+    case 'SET_ALLERGIES':
+      return { ...state, allergies: action.allergies };
+    case 'COMPLETE_ONBOARDING':
+      return { ...state, allergies: action.allergies, onboardingDone: true };
+    case 'START_ONBOARDING':
+      return { ...state, onboardingDone: false };
     case 'RESET_DEMO':
       return createInitialStudentState();
     default:
@@ -229,6 +252,9 @@ interface StudentContextValue {
   dispatch: React.Dispatch<StudentAction>;
   confirmSkip: () => void;
   undoSkip: () => void;
+  setAllergies: (allergies: Allergen[]) => void;
+  completeOnboarding: (allergies: Allergen[]) => void;
+  startOnboarding: () => void;
   resetDemo: () => void;
 }
 
@@ -247,10 +273,30 @@ export const StudentProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const confirmSkip = useCallback(() => dispatch({ type: 'CONFIRM_SKIP' }), []);
   const undoSkip = useCallback(() => dispatch({ type: 'UNDO_SKIP' }), []);
+  const setAllergies = useCallback(
+    (allergies: Allergen[]) => dispatch({ type: 'SET_ALLERGIES', allergies }),
+    [],
+  );
+  const completeOnboarding = useCallback(
+    (allergies: Allergen[]) => dispatch({ type: 'COMPLETE_ONBOARDING', allergies }),
+    [],
+  );
+  const startOnboarding = useCallback(() => dispatch({ type: 'START_ONBOARDING' }), []);
   const resetDemo = useCallback(() => dispatch({ type: 'RESET_DEMO' }), []);
 
   return (
-    <StudentContext.Provider value={{ state, dispatch, confirmSkip, undoSkip, resetDemo }}>
+    <StudentContext.Provider
+      value={{
+        state,
+        dispatch,
+        confirmSkip,
+        undoSkip,
+        setAllergies,
+        completeOnboarding,
+        startOnboarding,
+        resetDemo,
+      }}
+    >
       {children}
     </StudentContext.Provider>
   );

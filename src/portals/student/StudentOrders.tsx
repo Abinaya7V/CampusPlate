@@ -81,7 +81,7 @@ export const StudentOrders: React.FC = () => {
 
                   <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                     <span className="text-base font-extrabold text-ink">
-                      Paid {order.toPay}
+                      Paid ₹{order.toPay}
                     </span>
                     <ChevronRight className="h-5 w-5 text-slate" aria-hidden="true" />
                   </div>

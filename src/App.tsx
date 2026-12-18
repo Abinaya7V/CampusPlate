@@ -9,10 +9,12 @@ import { StudentLayout } from './portals/student/StudentLayout';
 import { StudentNotFound } from './portals/student/StudentNotFound';
 import { StudentOrderDetail } from './portals/student/StudentOrderDetail';
 import { StudentOrders } from './portals/student/StudentOrders';
+import { StudentProfile } from './portals/student/StudentProfile';
 import { StudentRestaurantMenu } from './portals/student/StudentRestaurantMenu';
 import { StudentRestaurants } from './portals/student/StudentRestaurants';
 import { StudentServices } from './portals/student/StudentServices';
 import { StudentWallet } from './portals/student/StudentWallet';
+import { StudentWelcome } from './portals/student/StudentWelcome';
 import { SwiggyPlaceholder } from './portals/swiggy/SwiggyPlaceholder';
 import { AuthProvider } from './shared/auth/AuthContext';
 import { RoleGuard } from './shared/auth/RoleGuard';
@@ -45,6 +47,8 @@ export function App() {
               <Route path="orders/:id" element={<StudentOrderDetail />} />
               <Route path="wallet" element={<StudentWallet />} />
               <Route path="services" element={<StudentServices />} />
+              <Route path="profile" element={<StudentProfile />} />
+              <Route path="welcome" element={<StudentWelcome />} />
               <Route path="*" element={<StudentNotFound />} />
             </Route>
 

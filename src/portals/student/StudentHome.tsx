@@ -1,15 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   CalendarCheck,
   Clock,
   Leaf,
+  ShieldAlert,
   ShieldCheck,
   UtensilsCrossed,
   Wallet,
 } from 'lucide-react';
 import { useAuth } from '../../shared/auth/AuthContext';
 import { getTodayMeals, HOSTEL } from '../../shared/mockData';
+import { ALLERGEN_LABELS } from '../../shared/types';
 import { Badge, Button, Card, Modal, StatCard, useToast } from '../../shared/ui';
 import {
   formatCountdown,
@@ -84,6 +86,24 @@ export const StudentHome: React.FC = () => {
           icon={<Leaf className="h-5 w-5" aria-hidden="true" />}
         />
       </div>
+
+      {/* Compact allergies card */}
+      <Card padding="sm" className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <ShieldAlert className="h-5 w-5 text-brand-orange-d shrink-0" aria-hidden="true" />
+          <span className="text-sm font-semibold text-ink">
+            {state.allergies.length > 0
+              ? `Your allergies: ${state.allergies.map((a) => ALLERGEN_LABELS[a]).join(', ')}`
+              : 'No allergies set'}
+          </span>
+        </div>
+        <Link
+          to="/student/profile"
+          className="text-sm font-semibold text-brand-orange-d hover:underline shrink-0"
+        >
+          {state.allergies.length > 0 ? 'Edit' : 'Add'}
+        </Link>
+      </Card>
 
       {/* Dinner skip hero card */}
       <Card padding="lg" className="border-brand-orange/30">

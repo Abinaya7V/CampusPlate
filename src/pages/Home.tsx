@@ -194,17 +194,18 @@ export const Home: React.FC = () => {
           {/* Card 4: Campus Plate (highlighted, first on mobile) */}
           <button
             type="button"
+            aria-label="Campus Plate, skip the mess, eat out"
             onClick={() => navigate('/campus-plate')}
             className="order-first md:order-none text-left bg-brand-tint border-2 border-brand-orange rounded-card shadow-card p-6 flex flex-col justify-between gap-6 hover:bg-brand-tint/80 transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
           >
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-lg font-extrabold font-display text-ink">
+                <span className="text-lg font-extrabold font-display text-ink leading-snug xl:whitespace-nowrap">
                   CAMPUS PLATE
                 </span>
                 <Badge variant="orange">New</Badge>
               </div>
-              <span className="text-sm font-semibold text-slate">
+              <span className="text-sm text-slate">
                 Skip the mess, eat out
               </span>
               <span className="text-xs font-bold text-brand-orange-d mt-1">

@@ -16,13 +16,18 @@ const NAV_ITEMS: NavItem[] = [
 
 export const StudentLayout: React.FC = () => {
   const { user, logout } = useAuth();
-  const { state, resetDemo } = useStudent();
+  const { state, startOnboarding, resetDemo } = useStudent();
   const { showToast } = useToast();
   const navigate = useNavigate();
 
   const handleLogout = () => {
     logout();
     navigate('/', { replace: true });
+  };
+
+  const handleShowOnboarding = () => {
+    startOnboarding();
+    navigate('/student/welcome');
   };
 
   const handleResetDemo = () => {
@@ -38,6 +43,8 @@ export const StudentLayout: React.FC = () => {
         studentName={user?.name ?? 'Priya'}
         onLogout={handleLogout}
         onWalletClick={() => navigate('/student/wallet')}
+        onProfileClick={() => navigate('/student/profile')}
+        onShowOnboarding={handleShowOnboarding}
         onResetDemo={handleResetDemo}
       />
 

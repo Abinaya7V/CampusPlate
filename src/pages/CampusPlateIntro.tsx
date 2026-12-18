@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, GraduationCap } from 'lucide-react';
-import { Button, Card } from '../shared/ui';
+import { ArrowLeft } from 'lucide-react';
+import { BrandLogo, Button, Card } from '../shared/ui';
 
 export const CampusPlateIntro: React.FC = () => {
   const navigate = useNavigate();
@@ -10,16 +10,14 @@ export const CampusPlateIntro: React.FC = () => {
     <div className="min-h-screen bg-canvas flex flex-col items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-2xl flex flex-col gap-6">
         <Card padding="lg" className="flex flex-col gap-6">
-          <div className="flex items-center gap-3">
-            <div className="h-12 w-12 rounded-control bg-brand-orange flex items-center justify-center text-ink">
-              <GraduationCap className="h-6 w-6" aria-hidden="true" />
-            </div>
-            <div>
-              <h1 className="text-xl sm:text-2xl font-extrabold font-display text-ink">
-                Campus Plate
-              </h1>
-              <p className="text-base text-slate">Skip the mess, eat out.</p>
-            </div>
+          <div className="flex flex-col gap-2">
+            <Link
+              to="/"
+              className="self-start rounded-control focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+            >
+              <BrandLogo size="lg" />
+            </Link>
+            <p className="text-base text-slate">Skip the mess, eat out.</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
