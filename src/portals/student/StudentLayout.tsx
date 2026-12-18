@@ -22,7 +22,7 @@ export const StudentLayout: React.FC = () => {
 
   const handleLogout = () => {
     logout();
-    navigate('/login', { replace: true });
+    navigate('/', { replace: true });
   };
 
   const handleResetDemo = () => {

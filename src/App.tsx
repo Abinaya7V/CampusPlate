@@ -1,4 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { CampusPlateIntro } from './pages/CampusPlateIntro';
+import { Home } from './pages/Home';
 import { Login } from './pages/Login';
 import { HostelPlaceholder } from './portals/hostel/HostelPlaceholder';
 import { StudentProvider } from './portals/student/StudentContext';
@@ -22,6 +24,8 @@ export function App() {
       <AuthProvider>
         <BrowserRouter>
           <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/campus-plate" element={<CampusPlateIntro />} />
             <Route path="/login" element={<Login />} />
 
             <Route
@@ -62,7 +66,7 @@ export function App() {
               }
             />
 
-            <Route path="*" element={<Navigate to="/login" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </BrowserRouter>
       </AuthProvider>

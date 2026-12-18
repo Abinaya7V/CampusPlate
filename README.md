@@ -1,6 +1,6 @@
-# MessMate (Swiggy 2.0 Hackathon Prototype)
+# Campus Plate (Swiggy 2.0 Hackathon Prototype)
 
-Frontend-only, mock-data prototype for **MessMate**: hostel/PG students skip a mess meal before the 5:00 PM cutoff, order from Swiggy in a free 7:00 PM group delivery batch (one rider per hostel), and earn 40 wallet credits usable on hostel services.
+Frontend-only, mock-data prototype for **Campus Plate**: hostel/PG students skip a mess meal before the 5:00 PM cutoff, order from Swiggy in a free 7:00 PM group delivery batch (one rider per hostel), and earn 40 wallet credits usable on hostel services.
 
 ## How to run
 

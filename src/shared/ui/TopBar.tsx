@@ -25,11 +25,11 @@ export const TopBar: React.FC<TopBarProps> = ({
   return (
     <header className="sticky top-0 z-30 h-16 bg-surface border-b border-border px-4 md:px-6 flex items-center justify-between gap-4">
       <div className="flex items-center gap-2.5">
-        <div className="h-9 w-9 rounded-control bg-brand-orange flex items-center justify-center font-display font-extrabold text-ink text-lg">
-          M
+        <div className="h-9 w-9 rounded-control bg-brand-orange flex items-center justify-center font-display font-extrabold text-ink text-sm">
+          CP
         </div>
         <span className="font-display font-extrabold text-lg text-ink tracking-tight">
-          MessMate
+          Campus Plate
         </span>
       </div>
 

@@ -44,7 +44,8 @@ export type StudentAction =
   | { type: 'CANCEL_BOOKING'; bookingId: string }
   | { type: 'RESET_DEMO' };
 
-const STORAGE_KEY = 'messmate_student_state_v1';
+const OLD_STORAGE_KEY = 'messmate_student_state_v1';
+const STORAGE_KEY = 'campus_plate_student_state_v1';
 
 /**
  * Demo clock anchor: "now" is 3:36:00 PM today, so 5:00:00 PM cutoff is 1h 24m (5040s) away.
@@ -79,7 +80,15 @@ export function createInitialStudentState(): StudentState {
 
 function loadStudentState(): StudentState {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      const oldRaw = localStorage.getItem(OLD_STORAGE_KEY);
+      if (oldRaw) {
+        localStorage.setItem(STORAGE_KEY, oldRaw);
+        localStorage.removeItem(OLD_STORAGE_KEY);
+        raw = oldRaw;
+      }
+    }
     if (!raw) return createInitialStudentState();
     return JSON.parse(raw) as StudentState;
   } catch {

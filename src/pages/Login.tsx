@@ -65,15 +65,15 @@ export const Login: React.FC = () => {
       <div className="w-full max-w-4xl flex flex-col gap-8">
         <div className="flex flex-col items-center text-center gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="h-10 w-10 rounded-control bg-brand-orange flex items-center justify-center font-display font-extrabold text-ink text-lg">
-              M
+            <div className="h-10 w-10 rounded-control bg-brand-orange flex items-center justify-center font-display font-extrabold text-ink text-sm">
+              CP
             </div>
             <span className="font-display font-extrabold text-xl text-ink tracking-tight">
-              MessMate
+              Campus Plate
             </span>
           </div>
           <h1 className="text-xl sm:text-2xl font-extrabold font-display text-ink max-w-xl">
-            Skip mess meals, earn hostel credits, order together.
+            Skip the mess, eat out.
           </h1>
           <p className="text-base text-slate max-w-lg">
             Choose a demo account to preview the Student, Hostel Admin, or Swiggy Partner portal.

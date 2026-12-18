@@ -2,7 +2,8 @@ import React, { createContext, useCallback, useContext, useState } from 'react';
 import { DEMO_USERS } from '../mockData';
 import type { User, UserRole } from '../types';
 
-const STORAGE_KEY = 'messmate_auth_user';
+const OLD_STORAGE_KEY = 'messmate_auth_user';
+const STORAGE_KEY = 'campus_plate_auth_user';
 
 interface AuthContextValue {
   user: User | null;
@@ -14,7 +15,15 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 function readStoredUser(): User | null {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      const oldRaw = localStorage.getItem(OLD_STORAGE_KEY);
+      if (oldRaw) {
+        localStorage.setItem(STORAGE_KEY, oldRaw);
+        localStorage.removeItem(OLD_STORAGE_KEY);
+        raw = oldRaw;
+      }
+    }
     if (!raw) return null;
     return JSON.parse(raw) as User;
   } catch {
